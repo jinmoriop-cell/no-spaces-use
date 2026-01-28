@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gadget Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+      margin: 0;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+    }
+    input, button {
+      margin: 12px 0;
+      padding: 12px;
+      width: 90%;
+      max-width: 400px;
+      font-size: 16px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Find Your Gadget!</h1>
+  <input type="number" id="budget" placeholder="Budget in ₹ (e.g. 50000)">
+  <input type="text" id="needs" placeholder="e.g. gaming, work, study">
+  <button onclick="suggest()">Suggest</button>
+  <p id="result"></p>
+
+  <script>
+    function suggest() {
+      const budget = document.getElementById('budget').value;
+      const needs = document.getElementById('needs').value.toLowerCase().trim();
+      let msg = "Please enter your budget and what you need it for!";
+
+      if (budget && needs) {
+        if (needs.includes('gaming')) {
+          msg = `For gaming under ₹${budget}: Look at options like Acer Nitro, MSI Thin, or Lenovo LOQ!`;
+        } else if (needs.includes('work') || needs.includes('study') || needs.includes('office')) {
+          msg = `For work/study under ₹${budget}: Dell Inspiron, HP Pavilion, or Lenovo IdeaPad are solid choices!`;
+        } else {
+          msg = `Under ₹${budget} for ${needs}: Plenty of good gadgets—add more details for better suggestions!`;
+        }
+      }
+
+      document.getElementById('result').innerHTML = msg;
+    }
+  </script>
+</body>
+</html>
